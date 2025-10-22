@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation"></script>
+  
+</head>
+<body>
+  <div class="container">
+    <h1>Supply Chain Dashboard</h1>
+    
+    <!-- Year/Month Dropdown -->
+    <label for="yearSelector">Select Year:</label>
+    <select id="yearSelector"></select>
+    
+    <label for="monthSelector">Select Month:</label>
+    <select id="monthSelector"></select>
+
+    <!-- Grid layout -->
+    <div class="dashboard-grid">
+    
+      <!-- Box of chart in the grid layout -->
+      <!-- Line Chart -->
+      <div class="chart-box">
+        <h3>
+          Monthly Sales
+          <button class="ai-button" onclick="openAIInsight('line_chart')">✨ Get AI Insight</button>
+        </h3>
+        <canvas id="lineChart"></canvas>
+      </div>
+
+      <!-- Doughnut Chart -->
+      <div class="chart-box">
+        <h3>
+          Customer Type Distribution
+          <!--openAIInsight() is function in js file and it will be called after clicking the button-->
+          <button class="ai-button" onclick="openAIInsight('doughnut_chart')">✨ Get AI Insight</button>
+        </h3>
+        <canvas id="doughnutChart"></canvas>
+      </div>
+    
+    <!-- Pie Chart -->
+      <div class="chart-box">
+        <h3>
+          Delivery Timing Breakdown
+          <button class="ai-button" onclick="openAIInsight('pie_chart')">✨ Get AI Insight</button>
+        </h3>
+        <canvas id="pieChart"></canvas>
+      </div>
+
+    <!-- Gauge Chart -->
+      <div class="chart-box">
+        <h3>
+          Delivery Performance
+          <button class="ai-button" onclick="openAIInsight('gauge_chart')">✨ Get AI Insight</button>
+        </h3>
+        <canvas id="gaugeChart"></canvas>
+        <p id="gaugeValue"></p>
+        <p id="gaugeStatus"></p>
+      </div>
+
+
+    </div>
+  </div>
+
+  <!-- AI Chat Window -->
+  <div id="aiChatWindow">
+    <div class="chat-header">
+      <span>Ask AI Assistant ✨</span>
+      <button class="minimize" onclick="toggleChatWindow()">&times;</button>
+    </div>
+    <div id="chatContent" class="chatbot-content">
+      <div class="message ai">👋 Hello! Click a chart’s ✨ button or ask me anything about your data.</div>
+    </div>
+    <div class="chat-input">
+      <input id="userMessage" type="text" placeholder="Type your question..." />
+      <button onclick="sendUserMessage()">Send</button>
+    </div>
+    <div class="chatbox-downloads">
+      <button onclick="downloadInsight()">
+        Download Insight
+        <img src="icons/txt_icon.svg" alt="txt" class="btn-icon">
+      </button>
+      <button onclick="downloadChat()">
+        Download Chat
+        <img src="icons/txt_icon.svg" alt="txt" class="btn-icon">
+      </button>
+    </div>
+  </div>
+
+  <!-- Launcher Button -->
+  <button id="chatLauncher" onclick="toggleChatFromLauncher()">
+    💬
+  </button>
+  
+  <script src="script.js"></script>
+</body>
+</html>
