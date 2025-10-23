@@ -8,7 +8,7 @@ It integrates **Claude (Anthropic)** for natural-language insights, **Prophet** 
 
 ---
 
-### 🎯 Purpose of the Project
+## 🎯 Purpose of the Project
 
 Have you ever looked at a dashboard full of numbers and thought, “What does this really mean for us?”
 
